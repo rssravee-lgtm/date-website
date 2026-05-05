@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Date Proposal 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(to right, #dff6f5, #ffffff);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+/* Center container */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Heading */
+h1 {
+    font-size: 32px;
+    color: #008b8b;
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    margin: 15px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    color: white;
+}
+
+/* YES button */
+#yesBtn {
+    background-color: #008b8b;
+}
+
+/* NO button */
+#noBtn {
+    background-color: #444;
+    position: absolute;
+}
+
+/* Celebration screen */
+#celebration {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#celebration h1 {
+    font-size: 40px;
+    color: #008b8b;
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: red;
+    top: 0;
+    animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+
+    <img src="tenor.gif" class="top-image">
+
+    <h1>Will you go on a date with me? 🥺💖</h1>    <button id="yesBtn">Yes 😍</button>
+    <button id="noBtn">No 😒</button>
+</div>
+
+<div id="celebration">
+
+    <img src="cute.png" class="top-image">
+
+    <h1>YAYYYY 😭💖</h1>
+    <p style="font-size:22px;">Date and time will be discussed on call 😉</p>
+    <p style="font-size:30px;">😘💋</p>
+</div>
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const main = document.getElementById("main");
+const celebration = document.getElementById("celebration");
+
+/* Move NO button */
+noBtn.addEventListener("mousemove", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* YES clicked */
+yesBtn.addEventListener("click", () => {
+    main.style.display = "none";
+    celebration.style.display = "block";
+
+    createConfetti();
+});
+
+/* Confetti function */
+function createConfetti() {
+    for (let i = 0; i < 100; i++) {
+        let confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor = randomColor();
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+
+        document.body.appendChild(confetti);
+    }
+}
+
+function randomColor() {
+    const colors = ["#ff4d6d", "#ff85a1", "#ffc2d1", "#ffcad4", "#b5ead7"];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+</script>
+
+</body>
+</html>
